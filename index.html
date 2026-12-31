@@ -66,10 +66,19 @@
     <div class="caps" id="caps" aria-hidden="true"></div>
 
     <aside class="card" id="card" aria-live="polite">
+      <div class="tour" id="tour">
+        <div class="tour-segs" id="tour-segs" aria-hidden="true"></div>
+        <div class="tour-ctl">
+          <button type="button" id="tour-prev" data-ta="tourPrev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button type="button" id="tour-play" class="tour-play" aria-pressed="false"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/></svg><span id="tour-label"></span></button>
+          <button type="button" id="tour-next" data-ta="tourNext"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
       <p class="card-years mono" id="era-years"></p>
       <h2 class="card-name" id="era-name"></h2>
       <p class="card-ruler" id="era-ruler"></p>
       <p class="card-chip" id="era-chip"></p>
+      <p class="card-line" id="era-line"></p>
       <div class="card-from" id="era-from"></div>
       <p class="card-text" id="era-text"></p>
       <div class="card-items" id="era-items"></div>

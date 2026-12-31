@@ -96,7 +96,7 @@ function renderRail() {
     b.type = 'button'; b.style.setProperty('--c', e.color);
     b.setAttribute('aria-pressed', String(i === eraIdx));
     b.innerHTML = `<span class="y">${e.from < 0 ? fmtYear(e.from) : e.from}</span><span class="n">${esc(L(e.name))}</span>`;
-    b.addEventListener('click', () => setEra(i));
+    b.addEventListener('click', () => { pauseTour(); setEra(i); });
     tr.appendChild(b);
   });
 }
@@ -116,6 +116,7 @@ function renderEra(instant) {
   $('#era-years').textContent = eraYears(e);
   $('#era-name').textContent = L(e.name);
   $('#era-ruler').textContent = L(e.ruler);
+  $('#era-line').textContent = L(e.line);
   const chip = $('#era-chip'); chip.className = 'card-chip' + (e.own ? ' own' : ''); chip.textContent = e.own ? T('statOwn') : T('statForeign');
   $('#era-from').innerHTML = capitalRows(e).map((r) => `<div class="row"><span><span class="lbl">${esc(T('ruledFrom'))}</span> <b>${esc(L(r.c))}</b></span><span class="km${r.km === 0 ? ' zero' : ''}${r.inLand ? ' here' : ''}">${r.km === 0 ? (r.inLand ? esc(T('here')) : '0') : '≈' + fmtNum(r.km) + ' ' + esc(T('km'))}</span></div>`).join('');
   $('#era-text').textContent = L(e.text);
@@ -129,7 +130,8 @@ function renderEra(instant) {
   });
   $('#era-comm').textContent = e.communities.map((k) => L(PLACES[k])).join(' · ');
   $('#era-src').innerHTML = `${esc(T('sources'))}: ${srcLinks(e.src)}`;
-  $('#card-toggle').textContent = $('#card').classList.contains('open') ? T('close') : T('open');
+  $('#card-toggle').textContent = $('#card').classList.contains('open') ? T('less') : T('more');
+  renderTour();
   document.querySelectorAll('.era-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === eraIdx)));
   const active = document.querySelectorAll('.era-btn')[eraIdx];
   if (active && matchMedia('(max-width: 860px)').matches) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: instant ? 'auto' : 'smooth' });
@@ -147,8 +149,40 @@ $('#card-toggle').addEventListener('click', () => {
   const c = $('#card'); c.classList.toggle('open');
   const open = c.classList.contains('open');
   $('#card-toggle').setAttribute('aria-expanded', String(open));
-  $('#card-toggle').textContent = open ? T('close') : T('open');
+  $('#card-toggle').textContent = open ? T('less') : T('more');
+  if (open) pauseTour(); // reading the details: stop moving under them
 });
+
+/* tour: the eras play like stories, one line each; any touch on the timeline hands control back */
+const DWELL = 6.5; // seconds per era
+const tour = { playing: false, t: 0, started: false };
+function renderTour() {
+  const segs = $('#tour-segs');
+  if (segs.children.length !== ERAS.length) { segs.innerHTML = ''; ERAS.forEach(() => segs.appendChild(el('span', null, '<i></i>'))); }
+  [...segs.children].forEach((s, i) => { s.classList.toggle('done', i < eraIdx); s.classList.toggle('now', i === eraIdx); if (i !== eraIdx) s.style.removeProperty('--tp'); });
+  const atEnd = eraIdx === ERAS.length - 1 && !tour.playing;
+  const b = $('#tour-play'); b.setAttribute('aria-pressed', String(tour.playing)); b.classList.toggle('playing', tour.playing);
+  const lbl = tour.playing ? T('tourPause') : (atEnd && tour.started ? T('tourReplay') : T('tourPlay'));
+  $('#tour-label').textContent = lbl; b.setAttribute('aria-label', lbl);
+  $('#tour-prev').disabled = eraIdx === 0; $('#tour-next').disabled = eraIdx === ERAS.length - 1;
+}
+function playTour() {
+  if (eraIdx === ERAS.length - 1) { tour.t = 0; setEra(0); }
+  tour.playing = true; tour.started = true; renderTour();
+}
+function pauseTour() { if (!tour.playing) return; tour.playing = false; renderTour(); }
+function stepTour(dt) {
+  if (!tour.playing || viewer.open) return;
+  tour.t += dt;
+  const cur = $('#tour-segs').children[eraIdx]; if (cur) cur.style.setProperty('--tp', Math.min(1, tour.t / DWELL));
+  if (tour.t >= DWELL) {
+    tour.t = 0;
+    if (eraIdx < ERAS.length - 1) setEra(eraIdx + 1); else { tour.playing = false; renderTour(); }
+  }
+}
+$('#tour-play').addEventListener('click', () => (tour.playing ? pauseTour() : playTour()));
+$('#tour-prev').addEventListener('click', () => { tour.t = 0; setEra(eraIdx - 1); });
+$('#tour-next').addEventListener('click', () => { tour.t = 0; setEra(eraIdx + 1); });
 
 // rail: drag across, arrow keys
 (() => {
@@ -159,10 +193,11 @@ $('#card-toggle').addEventListener('click', () => {
     btns.forEach((b, i) => { const r = b.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - ev.clientX); if (d < bd) { bd = d; best = i; } });
     setEra(best);
   };
-  tr.addEventListener('pointerdown', (ev) => { if (ev.pointerType === 'touch') return; dragging = true; tr.setPointerCapture(ev.pointerId); pick(ev); });
+  tr.addEventListener('pointerdown', (ev) => { pauseTour(); if (ev.pointerType === 'touch') return; dragging = true; tr.setPointerCapture(ev.pointerId); pick(ev); });
   tr.addEventListener('pointermove', (ev) => { if (dragging) pick(ev); });
   tr.addEventListener('pointerup', () => { dragging = false; });
   tr.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') pauseTour();
     const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
     if (ev.key === 'ArrowRight') { setEra(eraIdx + dir); tr.children[eraIdx].focus(); ev.preventDefault(); }
     if (ev.key === 'ArrowLeft') { setEra(eraIdx - dir); tr.children[eraIdx].focus(); ev.preventDefault(); }
@@ -516,6 +551,10 @@ function frame(now) {
   const uiA = clamp((scrollP - 0.86) / 0.14, 0, 1) * clamp(1 - endP / 0.35, 0, 1);
   stageEl.style.setProperty('--ui', uiA);
   $('#pins').style.opacity = uiA; $('#caps').style.opacity = uiA * (capAnim > 0.85 ? 1 : 0);
+  if (showUI && uiA > 0.9) {
+    if (!tour.autoDone) { tour.autoDone = true; if (!reduce) playTour(); }
+    stepTour(dt);
+  }
   if (showUI) {
     const placed = [];
     for (const p of pins) {
@@ -585,4 +624,4 @@ const io = new IntersectionObserver((entries) => {
 
 /* ------------------------------------------------------------------ */
 resize(); readScroll(); applyLang(); requestAnimationFrame(frame);
-window.__site = { setEra, get era() { return eraIdx; }, ERAS };
+window.__site = { tour, setEra, get era() { return eraIdx; }, ERAS };

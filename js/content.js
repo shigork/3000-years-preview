@@ -62,6 +62,7 @@ export const ERAS = [
     items: ['merneptah', 'teldan', 'mesha', 'siloam', 'ketef'],
     name: { he: 'ממלכות ישראל ויהודה', en: 'Kingdoms of Israel and Judah', ar: 'مملكتا إسرائيل ويهوذا' },
     ruler: { he: 'ממלכות ישראליות עצמאיות', en: 'Independent Israelite kingdoms', ar: 'ممالك إسرائيلية مستقلة' },
+    line: { he: "שתי ממלכות של בני ישראל, עם בירות בשומרון ובירושלים.", en: "Two Israelite kingdoms, with capitals at Samaria and Jerusalem.", ar: "مملكتان إسرائيليتان، عاصمتاهما السامرة والقدس." },
     text: {
       he: 'שבטי ישראל מתיישבים בהר. עד המאה ה-9 לפנה״ס כבר מתועדות שתי ממלכות, עם בירות בשומרון ובירושלים. אשור כובשת את ממלכת ישראל ב-722 לפנה״ס, ויהודה מחזיקה מעמד עד שבבל מחריבה את ירושלים ואת בית המקדש הראשון ב-586 לפנה״ס.',
       en: 'Israelite tribes settle the hill country. By the 9th century BCE two kingdoms are attested, with capitals at Samaria and Jerusalem. Assyria conquers Israel in 722 BCE; Judah holds out until Babylon destroys Jerusalem and the First Temple in 586 BCE.',
@@ -76,6 +77,7 @@ export const ERAS = [
     items: ['chronicle', 'jehoiachin'],
     name: { he: 'בבל', en: 'Babylon', ar: 'بابل' },
     ruler: { he: 'האימפריה הבבלית', en: 'Neo-Babylonian Empire', ar: 'الإمبراطورية البابلية الحديثة' },
+    line: { he: "ירושלים חרבה ורבים מוגלים, אבל לא כולם עוזבים.", en: "Jerusalem falls and many are exiled, but not everyone leaves.", ar: "تسقط القدس ويُنفى كثيرون، لكن لا يغادر الجميع." },
     text: {
       he: 'רבים מתושבי יהודה מוגלים לבבל, ומכאן נולד המושג ״גלות״. אבל לא כולם עוזבים: הבבלים ממנים את גדליה לנציב על מי שנשארו בארץ, ומושבו במצפה.',
       en: 'Many Judeans are deported to Babylon, the origin of the idea of "exile". Not everyone leaves: the Babylonians appoint Gedaliah governor over those who remain, seated at Mizpah.',
@@ -90,6 +92,7 @@ export const ERAS = [
     items: [],
     name: { he: 'פרס', en: 'Persia', ar: 'فارس' },
     ruler: { he: 'האימפריה הפרסית (האחמנית)', en: 'Achaemenid Persian Empire', ar: 'الإمبراطورية الفارسية الأخمينية' },
+    line: { he: "הגולים שבים ובונים את בית המקדש השני.", en: "The exiles return and build the Second Temple.", ar: "يعود المنفيون ويبنون الهيكل الثاني." },
     text: {
       he: 'כורש מתיר לגולים לשוב. הם בונים מחדש את בית המקדש (בית שני), והאזור הופך למחוז פרסי בשם ״יהוד״, ששמו מופיע גם על המטבעות שלו.',
       en: 'Cyrus allows the exiles to return. They rebuild the Temple (the Second Temple), and the area becomes a Persian province called Yehud, a name stamped on its own coins.',
@@ -104,6 +107,7 @@ export const ERAS = [
     items: [],
     name: { he: 'הממלכות ההלניסטיות', en: 'Hellenistic kingdoms', ar: 'الممالك الهلنستية' },
     ruler: { he: 'אלכסנדר מוקדון, התלמיים ואחריהם הסלווקים', en: 'Alexander, the Ptolemies, then the Seleucids', ar: 'الإسكندر، ثم البطالمة، ثم السلوقيون' },
+    line: { he: "מרד המכבים פורץ, ומכאן חג החנוכה.", en: "The Maccabean revolt breaks out: the origin of Hanukkah.", ar: "تندلع ثورة المكابيين، ومنها جاء عيد الحانوكا." },
     text: {
       he: 'אחרי כיבושי אלכסנדר הארץ עוברת לשליטת התלמיים במצרים, ואחר כך לסלווקים בסוריה. ב-167 לפנה״ס, כשאנטיוכוס הרביעי אוסר על קיום מצוות, פורץ מרד המכבים. טיהור המקדש ב-164 לפנה״ס הוא מקור חג החנוכה.',
       en: "After Alexander's conquest the land passes to the Ptolemies of Egypt, then to the Seleucids of Syria. In 167 BCE, when Antiochus IV bans Jewish practice, the Maccabean revolt breaks out. The rededication of the Temple in 164 BCE is the origin of Hanukkah.",
@@ -118,6 +122,7 @@ export const ERAS = [
     items: ['antigonus', 'isaiah'],
     name: { he: 'ממלכת החשמונאים', en: 'Hasmonean Kingdom', ar: 'المملكة الحشمونية' },
     ruler: { he: 'מדינה יהודית עצמאית', en: 'Independent Jewish state', ar: 'دولة يهودية مستقلة' },
+    line: { he: "שוב מדינה יהודית עצמאית, עם מטבעות בעברית.", en: "An independent Jewish state again, minting coins in Hebrew.", ar: "دولة يهودية مستقلة من جديد، تسكّ عملات بالعبرية." },
     text: {
       he: 'צאצאי המכבים מקימים מדינה יהודית עצמאית שבירתה ירושלים, ומטבעותיה נושאים כתובות בעברית. מ-63 לפנה״ס רומא מתערבת, והמלך החשמונאי האחרון, מתתיהו אנטיגונוס, מוצא להורג ב-37 לפנה״ס.',
       en: "The Maccabees' descendants establish an independent Jewish state with Jerusalem as its capital, minting coins with Hebrew inscriptions. From 63 BCE Rome intervenes, and the last Hasmonean king, Mattathias Antigonus, is executed in 37 BCE.",
@@ -132,6 +137,7 @@ export const ERAS = [
     items: ['titus', 'capta', 'masada', 'barkokhba'],
     name: { he: 'רומא', en: 'Rome', ar: 'روما' },
     ruler: { he: 'האימפריה הרומית (בהתחלה דרך מלכי חסות כמו הורדוס)', en: 'Roman Empire (at first through client kings such as Herod)', ar: 'الإمبراطورية الرومانية (في البداية عبر ملوك تابعين مثل هيرودس)' },
+    line: { he: "בית המקדש נחרב, ורומא מחליפה את השם ״יהודה״ ב״סוריה פלסטינה״.", en: "The Temple is destroyed, and Rome renames \"Judaea\" to \"Syria Palaestina\".", ar: "يُدمَّر الهيكل، وتغيّر روما اسم \"يهودا\" إلى \"سوريا فلسطين\"." },
     text: {
       he: 'שני מרדות גדולים נגד רומא נגמרים באסון: ב-70 לספירה ירושלים ובית המקדש השני נחרבים, וב-135 מרד בר כוכבא מדוכא. אחריו רומא משנה את שם המחוז מ״יהודה״ ל״סוריה פלסטינה״. מרכז החיים היהודיים עובר לגליל.',
       en: 'Two great revolts against Rome end in catastrophe: in 70 CE Jerusalem and the Second Temple are destroyed, and in 135 the Bar Kokhba revolt is crushed. Afterwards Rome renames the province from "Judaea" to "Syria Palaestina". The centre of Jewish life moves to the Galilee.',
@@ -146,6 +152,7 @@ export const ERAS = [
     items: ['hamat'],
     name: { he: 'ביזנטיון', en: 'Byzantium', ar: 'بيزنطة' },
     ruler: { he: 'האימפריה הביזנטית', en: 'Byzantine Empire', ar: 'الإمبراطورية البيزنطية' },
+    line: { he: "בגליל נחתם התלמוד הירושלמי.", en: "In the Galilee, the Jerusalem Talmud is completed.", ar: "في الجليل يُختَم التلمود الأورشليمي." },
     text: {
       he: 'תחת שלטון נוצרי החיים היהודיים נמשכים, ומרכזם בגליל. שם נחתם התלמוד הירושלמי בסביבות שנת 400, ובתי כנסת עם רצפות פסיפס נבנים ברחבי הארץ. בשנים 614-628 הפרסים הסאסאנים שולטים בה לזמן קצר.',
       en: 'Under Christian rule, Jewish life continues, centred in the Galilee. The Jerusalem Talmud is completed there around 400, and synagogues with mosaic floors are built across the land. In 614-628 the Sasanian Persians briefly take over.',
@@ -160,6 +167,7 @@ export const ERAS = [
     items: ['aleppo'],
     name: { he: 'הח׳ליפויות המוסלמיות', en: 'The early Islamic caliphates', ar: 'الخلافات الإسلامية المبكرة' },
     ruler: { he: 'ח׳ליפות ראשידון, אומיית, עבאסית ופאטמית', en: 'Rashidun, Umayyad, Abbasid and Fatimid caliphates', ar: 'الخلافة الراشدة والأموية والعباسية والفاطمية' },
+    line: { he: "בטבריה נקבע נוסח התנ״ך שקוראים בו עד היום.", en: "In Tiberias, the Bible text still read today is fixed.", ar: "في طبريا يُضبط نص الكتاب المقدس العبري الذي يُقرأ حتى اليوم." },
     text: {
       he: 'הכיבוש המוסלמי מאפשר ליהודים לגור שוב בירושלים. בטבריה פועלים בעלי המסורה, שקובעים את נוסח המקרא, הניקוד והטעמים שבשימוש עד היום. כתר ארם צובא נכתב שם במאה ה-10.',
       en: 'The Muslim conquest lets Jews live in Jerusalem again. In Tiberias the Masoretes fix the text, vowels and cantillation of the Hebrew Bible still in use today. The Aleppo Codex is written there in the 10th century.',
@@ -174,6 +182,7 @@ export const ERAS = [
     items: [],
     name: { he: 'הצלבנים והאיובים', en: 'Crusaders and Ayyubids', ar: 'الصليبيون والأيوبيون' },
     ruler: { he: 'ממלכת ירושלים הצלבנית, ואחריה צלאח א-דין והאיובים', en: 'The Crusader Kingdom of Jerusalem, then Saladin and the Ayyubids', ar: 'مملكة القدس الصليبية، ثم صلاح الدين والأيوبيون' },
+    line: { he: "גם תחת הצלבנים: קהילות יהודיות בארבע ערים לפחות.", en: "Even under the Crusaders: Jewish communities in at least four towns.", ar: "حتى في عهد الصليبيين: جاليات يهودية في أربع مدن على الأقل." },
     text: {
       he: 'הצלבנים כובשים את ירושלים ב-1099. ובכל זאת, הנוסע בנימין מטודלה מוצא בסביבות 1160 קהילות יהודיות מבוססות באשקלון, ברמלה, בקיסריה ובטבריה. ב-1187 צלאח א-דין כובש את ירושלים ומתיר ליהודים לשוב אליה, וב-1211 מגיעה קבוצה בראשות יותר מ-300 רבנים מצרפת ומאנגליה.',
       en: 'The Crusaders take Jerusalem in 1099. Even so, around 1160 the traveller Benjamin of Tudela finds well-established Jewish communities in Ashkelon, Ramla, Caesarea and Tiberias. In 1187 Saladin takes Jerusalem and lets Jews resettle it, and in 1211 a group led by more than 300 rabbis arrives from France and England.',
@@ -188,6 +197,7 @@ export const ERAS = [
     items: ['ramban'],
     name: { he: 'הממלוכים', en: 'The Mamluks', ar: 'المماليك' },
     ruler: { he: 'הסולטנות הממלוכית', en: 'Mamluk Sultanate', ar: 'السلطنة المملوكية' },
+    line: { he: "הרמב״ן מגיע ומחדש את הקהילה היהודית בירושלים.", en: "Nachmanides arrives and rebuilds Jerusalem's Jewish community.", ar: "يصل نحمانيدس ويعيد بناء الجالية اليهودية في القدس." },
     text: {
       he: 'ב-1267 הרמב״ן מגיע לירושלים ומחדש בה את הקהילה היהודית. ב-1291 נופלת עכו, המעוז הצלבני האחרון, והארץ כולה נשלטת מקהיר.',
       en: 'In 1267 Nachmanides arrives in Jerusalem and rebuilds its Jewish community. In 1291 Acre, the last Crusader stronghold, falls, and the whole land is ruled from Cairo.',
@@ -202,6 +212,7 @@ export const ERAS = [
     items: ['shulchan', 'safed', 'pekiin'],
     name: { he: 'העות׳מאנים', en: 'The Ottomans', ar: 'العثمانيون' },
     ruler: { he: 'האימפריה העות׳מאנית', en: 'Ottoman Empire', ar: 'الدولة العثمانية' },
+    line: { he: "400 שנה, ואין שום יחידה מנהלית בשם ״פלשתינה״.", en: "400 years, and no administrative unit called \"Palestine\".", ar: "400 عام، ولا وحدة إدارية اسمها \"فلسطين\"." },
     text: {
       he: 'במשך 400 שנה אין כאן יחידה מנהלית בשם ״פלשתינה״: האזור מחולק לסנג׳קים (מחוזות) של ירושלים, שכם ועכו. צפת של המאה ה-16 היא מרכז עולמי של הלכה וקבלה. בין 1882 ל-1922 היהודים הופכים לרוב בירושלים (ההערכות חלוקות רק לגבי השנה המדויקת), ומ-1882 גלי עלייה מקימים מושבות, וב-1909 גם את תל אביב.',
       en: 'For 400 years there is no administrative unit called "Palestine": the area is divided into the sanjaks (districts) of Jerusalem, Nablus and Acre. 16th-century Safed is a world centre of Jewish law and Kabbalah. Between 1882 and 1922 Jews become the majority in Jerusalem (estimates differ only on the exact year), and from 1882 waves of immigration found new villages and, in 1909, Tel Aviv.',
@@ -216,6 +227,7 @@ export const ERAS = [
     items: ['balfour', 'mandate'],
     name: { he: 'המנדט הבריטי', en: 'The British Mandate', ar: 'الانتداب البريطاني' },
     ruler: { he: 'בריטניה, מטעם חבר הלאומים', en: 'Britain, on behalf of the League of Nations', ar: 'بريطانيا، بتكليف من عصبة الأمم' },
+    line: { he: "חבר הלאומים מכיר ב״קשר ההיסטורי של העם היהודי״ לארץ.", en: "The League of Nations recognises \"the historical connection of the Jewish people\" with the land.", ar: "عصبة الأمم تعترف بـ\"الصلة التاريخية للشعب اليهودي\" بالأرض." },
     text: {
       he: 'הצהרת בלפור (1917) תומכת בבית לאומי לעם היהודי, וחבר הלאומים מכניס אותה לכתב המנדט (1922), שמכיר במפורש ב״קשר ההיסטורי של העם היהודי״ לארץ. ב-1937 וב-1947 מוצעת חלוקה, ובשתי הפעמים ההנהגה הערבית דוחה.',
       en: 'The Balfour Declaration (1917) supports a national home for the Jewish people, and the League of Nations writes it into the Mandate (1922), which explicitly recognises "the historical connection of the Jewish people" with the land. Partition is proposed in 1937 and in 1947, and both times the Arab leadership refuses.',
@@ -230,6 +242,7 @@ export const ERAS = [
     items: ['decl1948'],
     name: { he: 'מדינת ישראל', en: 'The State of Israel', ar: 'دولة إسرائيل' },
     ruler: { he: 'ריבונות יהודית, לראשונה מאז החשמונאים', en: 'Jewish sovereignty, for the first time since the Hasmoneans', ar: 'سيادة يهودية، لأول مرة منذ الحشمونيين' },
+    line: { he: "המדינה מוכרזת, ולמחרת פולשים חמישה צבאות.", en: "The state is declared; the next day five armies invade.", ar: "تُعلَن الدولة، وفي اليوم التالي تغزوها خمسة جيوش." },
     text: {
       he: 'ב-14 במאי 1948 מוכרזת מדינת ישראל בתל אביב. למחרת פולשים לארץ צבאות מצרים, עבר הירדן, סוריה, לבנון ועיראק. שלום נחתם עם מצרים (1979) ועם ירדן (1994), כשהצד השני היה מוכן לו.',
       en: 'On 14 May 1948 the State of Israel is declared in Tel Aviv. The next day the armies of Egypt, Transjordan, Syria, Lebanon and Iraq invade. Peace was signed with Egypt (1979) and with Jordan (1994), when the other side was ready for it.',
@@ -549,6 +562,36 @@ export const NAME_STEPS = [
     src: [{ l: 'Ottoman Syria', u: W('Ottoman Syria') }, { l: 'Jerusalem Sanjak', u: W('Jerusalem Sanjak') }],
   },
   {
+    when: { he: "1829-1850", en: "1829-1850", ar: "1829-1850" },
+    title: { he: "הגירה ממצרים ומאלג׳יריה", en: "Migration from Egypt and Algeria", ar: "هجرة من مصر والجزائر" },
+    text: {
+      he: "בשנים 1829-1841, סביב הכיבוש המצרי של מוחמד עלי ובנו איברהים פאשה, איכרים וחיילים מצרים מגיעים לארץ ונשארים בה, בעיקר בשפלה, במישור החוף, בעמק יזרעאל ובאזור בית שאן. הגאוגרף דוד גרוסמן מעריך את מספרם ב-23,000-30,000, קבוצת המהגרים הגדולה ביותר לפני העליות היהודיות. בשנות ה-1850 מגיעים גם פליטים מאלג׳יריה, אחרי מרד עבד אל-קאדר.",
+      en: "In 1829-1841, around the Egyptian conquest by Muhammad Ali and his son Ibrahim Pasha, Egyptian peasants and soldiers arrive and stay, mainly in the Shephelah, the coastal plain, the Jezreel Valley and around Beisan. Geographer David Grossman estimates 23,000-30,000 people, the largest group of migrants before the Jewish waves of immigration. In the 1850s refugees from Algeria arrive too, after Abdelkader's revolt.",
+      ar: "بين عامَي 1829 و1841، في فترة الحملة المصرية لمحمد علي وابنه إبراهيم باشا، يصل فلاحون وجنود مصريون ويستقرون في البلاد، خصوصًا في السهل الساحلي والشفيلة ومرج ابن عامر ومنطقة بيسان. ويقدّر الجغرافي دافيد غروسمان عددهم بين 23,000 و30,000 شخص، وهي أكبر مجموعة مهاجرين قبل موجات الهجرة اليهودية. وفي خمسينيات القرن التاسع عشر يصل أيضًا لاجئون من الجزائر بعد ثورة الأمير عبد القادر.",
+    },
+    src: [{ l: "Demographic history of the Palestine region", u: W("Demographic history of the Palestine region") }],
+  },
+  {
+    when: { he: "1914-1938", en: "1914-1938", ar: "1914-1938" },
+    title: { he: "הגירה גם תחת הבריטים", en: "Immigration under the British too", ar: "هجرة في عهد البريطانيين أيضًا" },
+    text: {
+      he: "דו״ח הופ סימפסון הבריטי (1930) מציין הגירה בלתי חוקית ״דרך סוריה ומעבר לגבול הצפוני״, וגם מעבר הירדן. לפי סקר של הסוכנות היהודית, כ-23% מגידול האוכלוסייה הערבית בשנים 1914-1938 נבע מהגירה, בעיקר מלבנון, סוריה, עבר הירדן ומצרים, והשאר מריבוי טבעי. מחקרים גנטיים מראים שרוב הפלסטינים הם צאצאי האוכלוסייה הקדומה של הלבנט, עם קשר גנטי לקבוצות יהודיות.",
+      en: "The British Hope Simpson report (1930) notes illicit immigration \"through Syria and across the northern frontier\", and from Transjordan. A Jewish Agency survey put about 23% of Arab population growth in 1914-1938 down to immigration, mostly from Lebanon, Syria, Transjordan and Egypt, and the rest to natural increase. Genetic studies show that most Palestinians descend from the ancient population of the Levant, with a genetic relationship to Jewish groups.",
+      ar: "يشير تقرير هوب سيمبسون البريطاني (1930) إلى هجرة غير قانونية \"عبر سوريا وعبر الحدود الشمالية\"، ومن شرق الأردن. وبحسب مسح للوكالة اليهودية، نحو 23% من نمو السكان العرب بين 1914 و1938 كان بسبب الهجرة، معظمها من لبنان وسوريا وشرق الأردن ومصر، والباقي بسبب الزيادة الطبيعية. وتُظهر الدراسات الجينية أن معظم الفلسطينيين ينحدرون من سكان المشرق القدماء، مع صلة جينية بمجموعات يهودية.",
+    },
+    src: [{ l: "Hope Simpson Enquiry", u: W("Hope Simpson Enquiry") }, { l: "Demographic history of the Palestine region", u: W("Demographic history of the Palestine region") }, { l: "Palestinians: Genetics", u: W("Palestinians") + '#Genetics' }],
+  },
+  {
+    when: { he: "1919-1920", en: "1919-1920", ar: "1919-1920" },
+    title: { he: "עדיין ״סוריה הדרומית״", en: "Still \"Southern Syria\"", ar: "لا تزال \"سوريا الجنوبية\"" },
+    text: {
+      he: "בקונגרס הערבי הפלסטיני הראשון (ינואר 1919) הארץ נתפסת כ״חלק מסוריה הערבית״. רק בקונגרס השלישי (דצמבר 1920) הדרישה היא ל״ממשלה מקומית״, בלי אזכור נוסף של ״סוריה הדרומית״. המילה ״פלסטיני״ לתיאור התושבים הערבים מתועדת לראשונה ב-1898, ועיתון ״פלסטין״ פונה לקוראיו כפלסטינים החל מ-1911.",
+      en: "At the First Palestine Arab Congress (January 1919) the land is seen as \"part of Arab Syria\". Only at the Third Congress (December 1920) does the demand become a \"native government\", with no further mention of \"Southern Syria\". The word \"Palestinian\" for the Arab inhabitants is first recorded in 1898, and the newspaper Falastin addresses its readers as Palestinians from 1911.",
+      ar: "في المؤتمر العربي الفلسطيني الأول (كانون الثاني/يناير 1919) تُعدّ البلاد \"جزءًا من سوريا العربية\". وفي المؤتمر الثالث فقط (كانون الأول/ديسمبر 1920) يصبح المطلب \"حكومة وطنية\"، من دون أي ذكر لـ\"سوريا الجنوبية\". أول استخدام مسجَّل لكلمة \"فلسطيني\" لوصف السكان العرب يعود إلى عام 1898، وتخاطب صحيفة \"فلسطين\" قرّاءها بوصفهم فلسطينيين منذ عام 1911.",
+    },
+    src: [{ l: "Palestinian nationalism", u: W("Palestinian nationalism") }],
+  },
+  {
     when: { he: '1920-1948', en: '1920-1948', ar: '1920-1948' },
     title: { he: 'גם היהודים היו ״פלשתינאים״', en: 'Jews were "Palestinians" too', ar: 'كان اليهود "فلسطينيين" أيضاً' },
     text: {
@@ -557,6 +600,16 @@ export const NAME_STEPS = [
       ar: 'يجعل البريطانيون "فلسطين" اسماً رسمياً يشمل جميع السكان. فالصحيفة اليهودية The Palestine Post (1932) هي اليوم "جيروزاليم بوست"، وأوركسترا فلسطين السيمفونية (1936) هي اليوم أوركسترا إسرائيل الفيلهارمونية.',
     },
     src: [{ l: 'The Jerusalem Post', u: W('The Jerusalem Post') }, { l: 'Israel Philharmonic Orchestra', u: W('Israel Philharmonic Orchestra') }],
+  },
+  {
+    when: { he: "1964-1977", en: "1964-1977", ar: "1964-1977" },
+    title: { he: "״העם הפלסטיני אינו קיים״", en: "\"The Palestinian people does not exist\"", ar: "\"الشعب الفلسطيني غير موجود\"" },
+    text: {
+      he: "אש״ף נוסד בירושלים ב-1964, בעקבות החלטה של הליגה הערבית. ב-1977 אמר זוהייר מוחסן, ראש פלג א-סאעקה הפרו-סורי באש״ף, לעיתון ההולנדי Trouw: ״העם הפלסטיני אינו קיים... רק מסיבות פוליטיות וטקטיות אנחנו מדברים היום על קיומו של עם פלסטיני, כי האינטרסים הלאומיים הערביים דורשים שנציג קיום של ׳עם פלסטיני׳ נפרד כדי להתנגד לציונות.״ עמדתו סתרה את האמנה הרשמית של אש״ף.",
+      en: "The PLO is founded in Jerusalem in 1964, following an Arab League decision. In 1977 Zuheir Mohsen, head of the PLO's pro-Syrian as-Sa'iqa faction, told the Dutch newspaper Trouw: \"The Palestinian people does not exist... Only for political and tactical reasons do we speak today about the existence of a Palestinian people, since Arab national interests demand that we posit the existence of a distinct 'Palestinian people' to oppose Zionism.\" His position contradicted the PLO's official charter.",
+      ar: "تأسست منظمة التحرير الفلسطينية في القدس عام 1964 بقرار من جامعة الدول العربية. وفي عام 1977 قال زهير محسن، رئيس فصيل الصاعقة الموالي لسوريا في المنظمة، لصحيفة \"تراو\" الهولندية: \"الشعب الفلسطيني غير موجود... فقط لأسباب سياسية وتكتيكية نتحدث اليوم عن وجود شعب فلسطيني، لأن المصالح القومية العربية تقتضي أن نطرح وجود 'شعب فلسطيني' مستقل لمواجهة الصهيونية.\" وكان موقفه مخالفًا للميثاق الرسمي للمنظمة.",
+    },
+    src: [{ l: "Zuheir Mohsen", u: W("Zuheir Mohsen") }, { l: "Palestinian nationalism", u: W("Palestinian nationalism") }],
   },
 ];
 
@@ -690,10 +743,10 @@ export const UI = {
     land: 'לנחיתה', skip: 'דילוג לתוכן',
     eraLabel: 'תקופה', ruledFrom: 'מרכז השלטון', km: 'ק״מ', here: 'מתוך הארץ',
     communities: 'קהילות יהודיות בתקופה הזאת', evidence: 'ראיות', source: 'מקור', sources: 'מקורות',
-    drag: 'גררו את המפה', zoomIn: 'התקרבות', zoomOut: 'התרחקות', open: 'פתיחה', close: 'סגירה',
+    drag: 'גררו את המפה', zoomIn: 'התקרבות', zoomOut: 'התרחקות', open: 'פתיחה', close: 'סגירה', more: 'לפרטים +', less: 'פחות', tourPlay: 'סיור', tourPause: 'השהיה', tourReplay: 'שוב מההתחלה', tourPrev: 'התקופה הקודמת', tourNext: 'התקופה הבאה',
     found: 'נמצא ב', disputed: 'שנוי במחלוקת', context: 'הקשר', otherSide: 'הצד השני',
     offer: 'מה הוצע', answer: 'מה נענה',
-    nameH: 'מאיפה הגיע השם ״פלשתינה״', refusalsH: 'שבע פעמים הוצע לחלוק את הארץ',
+    nameH: 'השם ״פלשתינה״, והעם שנקרא כך', refusalsH: 'שבע פעמים הוצע לחלוק את הארץ',
     refusalsSub: 'כל הצעה, מה נענה עליה, והמסמך עצמו. במקרים שנויים במחלוקת מופיע גם הצד השני.',
     peace: 'וכשהצד השני רצה שלום, הוא נחתם: מצרים 1979, ירדן 1994.',
     creditsH: 'מקורות וקרדיטים', imgCredits: 'תמונות', terrainCredit: 'נתוני גובה: Terrain Tiles של Mapzen ו-AWS (SRTM, GMTED, ETOPO1).',
@@ -709,10 +762,10 @@ export const UI = {
     land: 'Land', skip: 'Skip to content',
     eraLabel: 'Era', ruledFrom: 'Seat of power', km: 'km', here: 'from within the land',
     communities: 'Jewish communities in this era', evidence: 'Evidence', source: 'Source', sources: 'Sources',
-    drag: 'Drag the map', zoomIn: 'Zoom in', zoomOut: 'Zoom out', open: 'Open', close: 'Close',
+    drag: 'Drag the map', zoomIn: 'Zoom in', zoomOut: 'Zoom out', open: 'Open', close: 'Close', more: 'Details +', less: 'Less', tourPlay: 'Tour', tourPause: 'Pause', tourReplay: 'From the start', tourPrev: 'Previous era', tourNext: 'Next era',
     found: 'Found in', disputed: 'Disputed', context: 'Context', otherSide: 'The other side',
     offer: 'What was offered', answer: 'What came back',
-    nameH: 'Where the name "Palestine" came from', refusalsH: 'Seven times, sharing the land was offered',
+    nameH: 'The name "Palestine", and the people called by it', refusalsH: 'Seven times, sharing the land was offered',
     refusalsSub: 'Each offer, the answer it got, and the document itself. Where a case is disputed, the other side is shown too.',
     peace: 'And when the other side wanted peace, it was signed: Egypt 1979, Jordan 1994.',
     creditsH: 'Sources and credits', imgCredits: 'Images', terrainCredit: 'Elevation data: Mapzen / AWS Terrain Tiles (SRTM, GMTED, ETOPO1).',
@@ -728,10 +781,10 @@ export const UI = {
     land: 'الهبوط', skip: 'تخطَّ إلى المحتوى',
     eraLabel: 'الحقبة', ruledFrom: 'مركز الحكم', km: 'كم', here: 'من داخل البلاد',
     communities: 'جاليات يهودية في هذه الحقبة', evidence: 'الأدلة', source: 'المصدر', sources: 'المصادر',
-    drag: 'اسحب الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير', open: 'فتح', close: 'إغلاق',
+    drag: 'اسحب الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير', open: 'فتح', close: 'إغلاق', more: 'التفاصيل +', less: 'أقل', tourPlay: 'جولة', tourPause: 'إيقاف مؤقت', tourReplay: 'من البداية', tourPrev: 'الحقبة السابقة', tourNext: 'الحقبة التالية',
     found: 'عُثر عليه في', disputed: 'موضع خلاف', context: 'سياق', otherSide: 'الطرف الآخر',
     offer: 'ما الذي عُرض', answer: 'ما كان الرد',
-    nameH: 'من أين جاء اسم "فلسطين"', refusalsH: 'سبع مرات عُرض تقاسم الأرض',
+    nameH: 'اسم "فلسطين"، والشعب الذي يحمله', refusalsH: 'سبع مرات عُرض تقاسم الأرض',
     refusalsSub: 'كل عرض، والرد عليه، والوثيقة نفسها. وحيث تكون الحالة موضع خلاف، يُعرض رأي الطرف الآخر أيضاً.',
     peace: 'وحين أراد الطرف الآخر السلام، وُقّع: مصر 1979، الأردن 1994.',
     creditsH: 'المصادر والاعتمادات', imgCredits: 'الصور', terrainCredit: 'بيانات الارتفاع: Mapzen / AWS Terrain Tiles (SRTM, GMTED, ETOPO1).',

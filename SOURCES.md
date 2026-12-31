@@ -148,9 +148,24 @@ Arabic text is an unreviewed first draft (AR_REVIEWED = false in js/app.js). Do 
   - [Ottoman Syria](https://en.wikipedia.org/wiki/Ottoman_Syria)
   - [Jerusalem Sanjak](https://en.wikipedia.org/wiki/Jerusalem_Sanjak)
 
+### 1829-1850: Migration from Egypt and Algeria
+  - [Demographic history of the Palestine region](https://en.wikipedia.org/wiki/Demographic_history_of_the_Palestine_region)
+
+### 1914-1938: Immigration under the British too
+  - [Hope Simpson Enquiry](https://en.wikipedia.org/wiki/Hope_Simpson_Enquiry)
+  - [Demographic history of the Palestine region](https://en.wikipedia.org/wiki/Demographic_history_of_the_Palestine_region)
+  - [Palestinians: Genetics](https://en.wikipedia.org/wiki/Palestinians#Genetics)
+
+### 1919-1920: Still "Southern Syria"
+  - [Palestinian nationalism](https://en.wikipedia.org/wiki/Palestinian_nationalism)
+
 ### 1920-1948: Jews were "Palestinians" too
   - [The Jerusalem Post](https://en.wikipedia.org/wiki/The_Jerusalem_Post)
   - [Israel Philharmonic Orchestra](https://en.wikipedia.org/wiki/Israel_Philharmonic_Orchestra)
+
+### 1964-1977: "The Palestinian people does not exist"
+  - [Zuheir Mohsen](https://en.wikipedia.org/wiki/Zuheir_Mohsen)
+  - [Palestinian nationalism](https://en.wikipedia.org/wiki/Palestinian_nationalism)
 
 ## The seven offers
 
