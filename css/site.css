@@ -238,6 +238,7 @@ p { margin: 0; text-wrap: pretty; }
   .card:not(.open) .card-text, .card:not(.open) .card-items, .card:not(.open) .card-comm, .card:not(.open) .card-src { display: none; }
   .card-toggle { display: block; width: 100%; margin-top: 10px; border: 1px solid var(--line); background: none; padding: 8px; font-size: 13px; color: var(--ink-soft); cursor: pointer; border-radius: 999px; }
   .zoom { top: calc(var(--frame) + 70px); transform: none; }
+  :lang(ar) .zoom { top: calc(var(--frame) + 104px); } /* clears the Arabic-draft tag */
   .drag-hint { display: none; }
   .rail { bottom: calc(var(--frame) + 14px); inset-inline: calc(var(--frame) + 8px); }
   .rail-hint { display: none; }
