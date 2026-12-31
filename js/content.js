@@ -54,6 +54,9 @@ export const CAPITALS = {
   london: { ll: [-0.128, 51.507], he: 'לונדון', en: 'London', ar: 'لندن' },
 };
 
+// Bump after every content change, so AI tools re-fetch claims-<lang>.md instead of a cached copy.
+export const CLAIMS_V = '20261231b';
+
 export const ERAS = [
   {
     id: 'israel-judah', from: -1200, to: -586, own: true, color: '#E2AE4F',

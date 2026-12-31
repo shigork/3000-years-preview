@@ -1,5 +1,5 @@
 import * as THREE from '../assets/vendor/three.module.min.js';
-import { ERAS, ITEMS, PLACES, CAPITALS, JERUSALEM, NAME_STEPS, REFUSALS, UI } from './content.js';
+import { ERAS, ITEMS, PLACES, CAPITALS, JERUSALEM, NAME_STEPS, REFUSALS, UI, CLAIMS_V } from './content.js';
 
 // Flip to true only after a native Arabic speaker has reviewed the Arabic text.
 const AR_REVIEWED = false;
@@ -77,7 +77,7 @@ function applyLang() {
   const d = $('.ar-draft'); d.hidden = !(lang === 'ar' && !AR_REVIEWED);
   // ask an AI to fact-check: it reads the plain-text claims page, since the site itself is rendered by script
   const base = location.origin + location.pathname.replace(/index\.html$/, '');
-  const ask = T('askPrompt').replace('{site}', base).replace('{claims}', `${base}claims-${lang}.md`);
+  const ask = T('askPrompt').replace('{site}', base).replace('{claims}', `${base}claims-${lang}.md?v=${CLAIMS_V}`);
   $('#ask-ai').href = 'https://chatgpt.com/?q=' + encodeURIComponent(ask);
   renderRail(); renderEra(true); renderName(); renderRefusals(); renderSources(); buildMarkers();
 }
