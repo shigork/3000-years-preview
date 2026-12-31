@@ -252,7 +252,7 @@ p { margin: 0; text-wrap: pretty; }
   .ar-draft { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(4,5,6,.82); }
   .readout { display: none; }
   .hero h1 { font-size: clamp(44px, 13vw, 72px); }
-  .descent-pin { padding-bottom: calc(var(--frame) + 48px); }
+  .descent-pin { padding-bottom: calc(var(--frame) + 92px); } /* room for the floating fact-check button */
 
   .card { top: auto; bottom: calc(var(--frame) + 108px); inset-inline: calc(var(--frame) + 12px); width: auto; max-height: 46svh; padding: 14px 18px 12px; }
   .card > * + * { margin-top: 9px; }
@@ -310,4 +310,23 @@ p { margin: 0; text-wrap: pretty; }
   .card-toggle { padding: 6px; }
   .tour { gap: 6px; }
   .tour-ctl button { height: 26px; min-width: 26px; }
+}
+
+/* floating fact-check button */
+.ask-ai { position: fixed; z-index: 21; bottom: calc(var(--frame) + 40px); inset-inline-end: calc(var(--frame) + 18px); display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(4,5,6,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--gold); font-size: 13.5px; font-weight: 500; text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.45); transition: opacity .3s, transform .3s, background .2s, color .2s; min-height: 40px; }
+[dir="rtl"] .ask-ai { padding: 9px 12px 9px 16px; }
+.ask-ai svg { width: 18px; height: 18px; flex: none; }
+.ask-ai:hover { background: var(--gold); color: var(--bg); }
+.on-map .ask-ai { opacity: 0; transform: translateY(12px); pointer-events: none; }
+@media (max-width: 860px) {
+  .ask-ai { bottom: calc(var(--frame) + 16px); inset-inline-end: calc(var(--frame) + 12px); font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .ask-ai { transition: none; } }
+
+
+/* very narrow phones: mark + language switch must fit on one row */
+@media (max-width: 360px) {
+  .bar { inset-inline: calc(var(--frame) + 10px); gap: 10px; }
+  .mark { font-size: 12.5px; }
+  .langs button { min-width: 34px; padding: 4px 7px; font-size: 12px; }
 }

@@ -75,6 +75,10 @@ function applyLang() {
   document.querySelectorAll('[data-ta]').forEach((n) => { n.setAttribute('aria-label', T(n.dataset.ta)); n.title = T(n.dataset.ta); });
   document.querySelectorAll('.langs [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const d = $('.ar-draft'); d.hidden = !(lang === 'ar' && !AR_REVIEWED);
+  // ask an AI to fact-check: it reads the plain-text claims page, since the site itself is rendered by script
+  const base = location.origin + location.pathname.replace(/index\.html$/, '');
+  const ask = T('askPrompt').replace('{site}', base).replace('{claims}', `${base}claims-${lang}.md`);
+  $('#ask-ai').href = 'https://chatgpt.com/?q=' + encodeURIComponent(ask);
   renderRail(); renderEra(true); renderName(); renderRefusals(); renderSources(); buildMarkers();
 }
 document.querySelectorAll('.langs [data-lang]').forEach((b) => b.addEventListener('click', () => {
@@ -490,6 +494,7 @@ function readScroll() {
   document.documentElement.style.setProperty('--hero-o', String(clamp(1 - scrollP / 0.22, 0, 1)));
   const sheetTop = $('#name').getBoundingClientRect().top;
   document.body.classList.toggle('on-sheet', sheetTop < innerHeight * 0.5 && er.top > innerHeight * 0.5);
+  document.body.classList.toggle('on-map', scrollP > 0.55 && sheetTop > innerHeight * 0.35); // the map's bottom edge is busy: rail, card
 }
 addEventListener('scroll', readScroll, { passive: true });
 
