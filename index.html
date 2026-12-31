@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אותה ארץ. 3,000 שנה.</title>
+<meta name="description" content="תולדות העם היהודי בארץ ישראל, תקופה אחר תקופה, עם הראיות.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23040506'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E2AE4F'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23E2AE4F' stroke-opacity='.45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="preload" href="assets/terrain.bin" as="fetch" crossorigin>
+</head>
+<body>
+<a class="skip" href="#map" data-t="skip"></a>
+
+<canvas id="world" aria-hidden="true"></canvas>
+
+<!-- neatline: map-frame chrome with degree ticks -->
+<div class="neat" aria-hidden="true">
+  <span class="neat-ticks t"></span><span class="neat-ticks b"></span>
+  <span class="neat-ticks s"></span><span class="neat-ticks e"></span>
+</div>
+
+<header class="bar">
+  <a class="mark" href="#top"><span class="mark-a" data-t="title"></span> <span class="mark-b" data-t="titleB"></span></a>
+  <nav class="nav" aria-label="sections">
+    <a href="#map" data-t="navMap"></a>
+    <a href="#name" data-t="navName"></a>
+    <a href="#refusals" data-t="navRefusals"></a>
+    <a href="#sources" data-t="navSources"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="he" lang="he">עב</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+    <button type="button" data-lang="ar" lang="ar">عر</button>
+    <span class="ar-draft" data-t="arDraft" lang="ar" hidden></span>
+  </div>
+</header>
+
+<div class="readout" aria-hidden="true">
+  <span><b class="mono" id="ro-lat">31.78</b>N</span>
+  <span><b class="mono" id="ro-lon">35.23</b>E</span>
+  <span>ALT <b class="mono" id="ro-alt">0</b> KM</span>
+</div>
+
+<main id="top">
+  <!-- 1. Descent: the page scroll is the camera's altitude -->
+  <section id="descent" class="descent">
+    <div class="descent-pin">
+      <div class="hero">
+        <h1><span class="h1-a" data-t="title"></span><span class="h1-b" data-t="titleB"></span></h1>
+        <p class="hero-sub" data-t="sub"></p>
+        <button class="land-btn" type="button" id="land" data-t="land"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Explore: the land, the eras, the capital line -->
+  <section id="map" class="stage" aria-labelledby="era-name">
+    <div class="pins" id="pins" aria-hidden="false"></div>
+    <div class="caps" id="caps" aria-hidden="true"></div>
+
+    <aside class="card" id="card" aria-live="polite">
+      <p class="card-years mono" id="era-years"></p>
+      <h2 class="card-name" id="era-name"></h2>
+      <p class="card-ruler" id="era-ruler"></p>
+      <p class="card-chip" id="era-chip"></p>
+      <div class="card-from" id="era-from"></div>
+      <p class="card-text" id="era-text"></p>
+      <div class="card-items" id="era-items"></div>
+      <div class="card-comm"><h3 data-t="communities"></h3><p id="era-comm"></p></div>
+      <p class="card-src" id="era-src"></p>
+      <button class="card-toggle" type="button" id="card-toggle" aria-expanded="false"></button>
+    </aside>
+
+    <div class="zoom">
+      <button type="button" id="zin" data-ta="zoomIn">+</button>
+      <button type="button" id="zout" data-ta="zoomOut">&minus;</button>
+    </div>
+    <p class="drag-hint" data-t="drag"></p>
+
+    <div class="rail" id="rail">
+      <p class="rail-hint" data-t="railHint"></p>
+      <div class="rail-track" id="rail-track" role="group"></div>
+    </div>
+  </section>
+
+  <!-- 3. The name -->
+  <section id="name" class="sheet name">
+    <div class="name-head">
+      <h2 data-t="nameH"></h2>
+    </div>
+    <ol class="name-steps" id="name-steps"></ol>
+  </section>
+
+  <!-- 4. The seven offers -->
+  <section id="refusals" class="sheet refusals">
+    <div class="ref-head">
+      <h2 data-t="refusalsH"></h2>
+      <p data-t="refusalsSub"></p>
+    </div>
+    <ol class="ledger" id="ledger"></ol>
+    <p class="peace" data-t="peace"></p>
+  </section>
+
+  <!-- 5. Sources -->
+  <section id="sources" class="sheet sources">
+    <h2 data-t="creditsH"></h2>
+    <div class="src-cols">
+      <div><h3 data-t="sources"></h3><ul id="src-list"></ul></div>
+      <div><h3 data-t="imgCredits"></h3><ul id="img-list"></ul><p class="terrain" data-t="terrainCredit"></p></div>
+    </div>
+  </section>
+
+  <!-- 6. Close: back to orbit -->
+  <section id="end" class="end">
+    <p class="end-line" data-t="endLine"></p>
+    <a class="credit" href="https://studio-valen.netlify.app" target="_blank" rel="noopener" data-t="built"></a>
+  </section>
+</main>
+
+<dialog id="viewer" class="viewer">
+  <form method="dialog"><button class="v-close" type="submit" data-ta="close">&times;</button></form>
+  <figure>
+    <div class="v-img"><img id="v-img" alt=""></div>
+    <figcaption>
+      <p class="v-date mono" id="v-date"></p>
+      <h3 id="v-title"></h3>
+      <p class="v-place" id="v-place"></p>
+      <p class="v-text" id="v-text"></p>
+      <p class="v-src" id="v-src"></p>
+      <p class="v-credit" id="v-credit"></p>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
