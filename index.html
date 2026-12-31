@@ -8,9 +8,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#040506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23040506'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E2AE4F'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23E2AE4F' stroke-opacity='.45'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap">
+<script>/* preload only the heading font of the language being shown */(function(){var l='he';try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'he';}catch(e){}if(l!=='he')document.documentElement.classList.add('pre-i18n');var f={he:['ibm-plex-sans-hebrew-600-hebrew','ibm-plex-sans-hebrew-600-latin'],en:['ibm-plex-sans-600-latin'],ar:['ibm-plex-sans-arabic-600-arabic','ibm-plex-sans-arabic-600-latin']}[l]||[];f.forEach(function(n){var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href='assets/fonts/'+n+'.woff2';document.head.appendChild(k);});})();</script>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
 <link rel="preload" href="assets/terrain.bin" as="fetch" crossorigin>
@@ -53,9 +52,9 @@
   <section id="descent" class="descent">
     <div class="descent-pin">
       <div class="hero">
-        <h1><span class="h1-a" data-t="title"></span><span class="h1-b" data-t="titleB"></span></h1>
-        <p class="hero-sub" data-t="sub"></p>
-        <button class="land-btn" type="button" id="land" data-t="land"></button>
+        <h1><span class="h1-a" data-t="title">אותה ארץ.</span><span class="h1-b" data-t="titleB">3,000 שנה.</span></h1>
+        <p class="hero-sub" data-t="sub">תולדות העם היהודי בארץ ישראל, תקופה אחר תקופה, עם הראיות.</p>
+        <button class="land-btn" type="button" id="land" data-t="land">לנחיתה</button>
       </div>
     </div>
   </section>
@@ -129,7 +128,7 @@
   <!-- 6. Close: back to orbit -->
   <section id="end" class="end">
     <p class="end-line" data-t="endLine"></p>
-    <a class="credit" href="https://studio-valen.netlify.app" target="_blank" rel="noopener" data-t="built"></a>
+    <p class="credit" data-t="built"></p>
   </section>
 </main>
 

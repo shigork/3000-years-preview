@@ -7,7 +7,8 @@ const AR_REVIEWED = false;
 /* ------------------------------------------------------------------ */
 /* geography: the heightmap grid (same numbers as _src/terrain)        */
 /* ------------------------------------------------------------------ */
-const LON0 = 33.6, LON1 = 37.0, LAT0 = 29.2, LAT1 = 33.6, GW = 680, GH = 880;
+const LON0 = 33.6, LON1 = 37.0, LAT0 = 29.2, LAT1 = 33.6, GW = 680, GH = 880; // GW/GH: relief + mask textures
+const HW = 340, HH = 440; // terrain.bin: exactly the mesh's samples (see _src/terrain)
 const LONC = (LON0 + LON1) / 2, LATC = (LAT0 + LAT1) / 2;
 const KX = 111.32 * Math.cos(LATC * Math.PI / 180), KY = 111.32;
 const MAPW = (LON1 - LON0) * KX, MAPH = (LAT1 - LAT0) * KY;
@@ -20,8 +21,8 @@ function heightAt(lon, lat) {
   if (!HM) return 0;
   const u = (lon - LON0) / (LON1 - LON0), v = (lat - LAT0) / (LAT1 - LAT0);
   if (u < 0 || u > 1 || v < 0 || v > 1) return 0;
-  const c = Math.round(u * (GW - 1)), r = Math.round((1 - v) * (GH - 1));
-  return Math.max(HM[r * GW + c], -30) / 1000 * EX * edgeFade(u, v);
+  const c = Math.round(u * (HW - 1)), r = Math.round((1 - v) * (HH - 1));
+  return Math.max(HM[r * HW + c], -30) / 1000 * EX * edgeFade(u, v);
 }
 function haversine([lo1, la1], [lo2, la2]) {
   const R = 6371, t = Math.PI / 180, dLa = (la2 - la1) * t, dLo = (lo2 - lo1) * t;
@@ -68,7 +69,7 @@ fetch('assets/credits.json').then((r) => r.json()).then((j) => { CREDITS = j; re
 
 function applyLang() {
   const html = document.documentElement;
-  html.lang = lang; html.dir = lang === 'en' ? 'ltr' : 'rtl';
+  html.lang = lang; html.dir = lang === 'en' ? 'ltr' : 'rtl'; html.classList.remove('pre-i18n');
   document.title = `${T('title')} ${T('titleB')}`;
   document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = T(n.dataset.t); });
   document.querySelectorAll('[data-ta]').forEach((n) => { n.setAttribute('aria-label', T(n.dataset.ta)); n.title = T(n.dataset.ta); });
@@ -124,7 +125,7 @@ function renderEra(instant) {
   e.items.forEach((id) => {
     const it = ITEMS[id];
     const b = el('button', 'item-btn'); b.type = 'button';
-    b.innerHTML = `<img src="assets/img/${it.img}.jpg" alt="" loading="lazy"><span>${esc(L(it.title))}<em>${esc(L(it.date))}${it.abroad ? ' · ' + esc(T('abroad')) : ''}</em></span>`;
+    b.innerHTML = `<img src="assets/img/m/${it.img}.jpg" alt="" loading="lazy"><span>${esc(L(it.title))}<em>${esc(L(it.date))}${it.abroad ? ' · ' + esc(T('abroad')) : ''}</em></span>`;
     b.addEventListener('click', () => openItem(id));
     items.appendChild(b);
   });
@@ -132,9 +133,14 @@ function renderEra(instant) {
   $('#era-src').innerHTML = `${esc(T('sources'))}: ${srcLinks(e.src)}`;
   $('#card-toggle').textContent = $('#card').classList.contains('open') ? T('less') : T('more');
   renderTour();
+  measureCover();
   document.querySelectorAll('.era-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === eraIdx)));
   const active = document.querySelectorAll('.era-btn')[eraIdx];
-  if (active && matchMedia('(max-width: 860px)').matches) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: instant ? 'auto' : 'smooth' });
+  if (active && matchMedia('(max-width: 860px)').matches) {
+    // centre the era in the rail by scrolling the rail only (scrollIntoView would also scroll the page down to the map on load)
+    const tr = $('#rail-track'), br = active.getBoundingClientRect(), rr = tr.getBoundingClientRect();
+    tr.scrollBy({ left: (br.left + br.width / 2) - (rr.left + rr.width / 2), behavior: instant ? 'auto' : 'smooth' });
+  }
   updateMarkersForEra();
   buildCapitalLines(instant);
 }
@@ -225,7 +231,7 @@ function renderRefusals() {
         ${r.note ? `<details class="l-note"><summary>${esc(T('otherSide'))}</summary><p>${esc(L(r.note))}</p></details>` : ''}
         <span class="src-a">${esc(T('sources'))}: ${srcLinks(r.src)}</span>
       </div>
-      ${r.img ? `<button class="l-img" type="button" aria-label="${esc(L(r.title))}"><img src="assets/img/${r.img}.jpg" alt="" loading="lazy"></button>` : ''}`;
+      ${r.img ? `<button class="l-img" type="button" aria-label="${esc(L(r.title))}"><img src="assets/img/m/${r.img}.jpg" alt="" loading="lazy"></button>` : ''}`;
     if (r.img) li.querySelector('.l-img').addEventListener('click', () => openRaw(r));
     ol.appendChild(li);
   });
@@ -354,8 +360,8 @@ Promise.all([
   for (let i = 0; i < p.count; i++) {
     const ix = i % SX, iy = Math.floor(i / SX);
     const u = ix / (SX - 1), v = 1 - iy / (SY - 1);
-    const c = Math.round(u * (GW - 1)), r = Math.round((1 - v) * (GH - 1));
-    p.setZ(i, Math.max(HM[r * GW + c], -60) / 1000 * EX * edgeFade(u, v));
+    const c = Math.round(u * (HW - 1)), r = Math.round((1 - v) * (HH - 1));
+    p.setZ(i, Math.max(HM[r * HW + c], -60) / 1000 * EX * edgeFade(u, v));
   }
   p.needsUpdate = true;
   buildMarkers(); buildCapitalLines(true);
@@ -418,7 +424,7 @@ function buildMarkers() {
   });
   Object.entries(ITEMS).forEach(([id, it]) => {
     if (!it.ll) return;
-    const b = el('button', 'pin', `<span class="pin-in"><img src="assets/img/${it.img}.jpg" alt=""></span><span class="pin-label">${esc(L(it.title))}</span>`);
+    const b = el('button', 'pin', `<span class="pin-in"><img data-src="assets/img/t/${it.img}.jpg" alt=""></span><span class="pin-label">${esc(L(it.title))}</span>`);
     b.type = 'button'; b.setAttribute('aria-label', L(it.title));
     b.addEventListener('click', () => openItem(id));
     host.appendChild(b);
@@ -432,7 +438,8 @@ function updateMarkersForEra() {
   const e = eraOf();
   const homes = capitalRows(e).filter((r) => r.inLand).map((r) => r.k);
   lights.forEach((l) => { l.el.classList.toggle('on', e.communities.includes(l.k)); l.el.classList.toggle('home', homes.includes(l.k)); });
-  pins.forEach((p) => { const on = p.era === e.id; p.el.classList.toggle('on', on); p.el.tabIndex = on ? 0 : -1; });
+  pins.forEach((p) => { const on = p.era === e.id; p.el.classList.toggle('on', on); p.el.tabIndex = on ? 0 : -1;
+    if (on) { const im = p.el.querySelector('img[data-src]'); if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); } } }); // load a pin's picture only when its era is shown
 }
 
 /* ------------------------------------------------------------------ */
@@ -444,9 +451,21 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// on phones the card covers part of the map: frame the land in the free area instead of the whole screen
+const cover = { x: 0, y: 0, cx: 0, cy: 0, top: 0 };
+function measureCover() {
+  const c = $('#card'); if (!c || c.classList.contains('open')) return; // keep the compact framing while details are open
+  cover.x = 0; cover.y = 0; cover.top = 0;
+  if (innerWidth > 860) return;
+  const cs = getComputedStyle(c);
+  if (innerWidth > innerHeight) cover.x = (document.documentElement.dir === 'rtl' ? 1 : -1) * (c.offsetWidth + parseFloat(cs.insetInlineStart || 0)) / 2;
+  else { const top = $('.bar').getBoundingClientRect().bottom + 8; cover.top = top; cover.y = (c.offsetHeight + parseFloat(cs.bottom || 0) - top) / 2; }
+}
 function landedDist() {
   const a = innerWidth / innerHeight;
-  return a < 0.8 ? 1000 : a < 1.2 ? 800 : 650;
+  const base = a < 0.8 ? 1000 : a < 1.2 ? 800 : 650;
+  const availH = innerWidth > 860 || innerWidth > innerHeight ? innerHeight : innerHeight - 2 * cover.y - 2 * (cover.top || 0);
+  return base * Math.sqrt(Math.max(1, innerHeight / Math.max(availH, 200)));
 }
 function camAt(p, out) {
   // p: 0 = orbit, 1 = landed
@@ -455,10 +474,10 @@ function camAt(p, out) {
   const dist = Math.exp(lerp(Math.log(d0), Math.log(d1), e));
   const pitch = lerp(88, 54, ease(clamp((p - 0.25) / 0.75, 0, 1))) * Math.PI / 180;
   const narrow = innerWidth / innerHeight < 0.8;
-  const tx = view.panX * e, ty = lerp(0, narrow ? -10 : 48, e) + view.panY * e;
+  const tx = view.panX * e, ty = lerp(0, narrow ? 20 : 48, e) + view.panY * e;
   out.target.set(tx, ty, 0);
   out.pos.set(tx, ty - dist * Math.cos(pitch), dist * Math.sin(pitch));
-  out.dist = dist;
+  out.dist = dist; out.e = e;
   return out;
 }
 const cam = { pos: new THREE.Vector3(), target: new THREE.Vector3(), dist: 0 };
@@ -505,9 +524,10 @@ const v3 = new THREE.Vector3(), v3b = new THREE.Vector3();
 let visible = true, last = performance.now();
 function resize() {
   if (!renderer) return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2)); // phones: the terrain is soft anyway, text is HTML
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  measureCover();
 }
 addEventListener('resize', () => { resize(); readScroll(); });
 
@@ -529,9 +549,11 @@ function frame(now) {
   if (endP > 0) {
     const o = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
     camAt(1 - ease(clamp(endP, 0, 1)) * 0.72, o);
-    cam.pos.copy(o.pos); cam.target.copy(o.target);
+    cam.pos.copy(o.pos); cam.target.copy(o.target); cam.e = o.e;
   }
   camera.position.copy(cam.pos); camera.lookAt(cam.target);
+  cover.cx = lerp(cover.cx, cover.x * cam.e, k); cover.cy = lerp(cover.cy, cover.y * cam.e, k);
+  camera.setViewOffset(innerWidth, innerHeight, cover.cx, cover.cy, innerWidth, innerHeight);
 
   tintTarget.set(eraOf().color);
   terrainMat.uniforms.uTint.value.lerp(tintTarget, 1 - Math.pow(0.02, dt));
@@ -595,7 +617,8 @@ function frame(now) {
         const below = [-w / 2, 16], above = [-w / 2, -h - 16];
         const cands = c.el.classList.contains('up') ? [above, [-w / 2, -h - 64], below] : [below, [-w / 2, 64], above];
         cands.push([20, -h / 2], [-w - 20, -h / 2]);
-        const clear = (o) => { const r = [x + o[0], y + o[1], x + o[0] + w, y + o[1] + h];
+        const topLimit = innerWidth <= 860 ? 64 : 0; // keep clear of the top bar on phones
+        const clear = (o) => { const r = [x + o[0], y + o[1], x + o[0] + w, y + o[1] + h]; if (r[1] < topLimit) return false;
           return !rects.slice(0, placed.length).concat(homeRects).some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]); };
         const o = cands.find(clear) || cands[0];
         c.el.style.transform = `translate(${o[0]}px, ${o[1]}px)`;
@@ -624,4 +647,4 @@ const io = new IntersectionObserver((entries) => {
 
 /* ------------------------------------------------------------------ */
 resize(); readScroll(); applyLang(); requestAnimationFrame(frame);
-window.__site = { tour, setEra, get era() { return eraIdx; }, ERAS };
+window.__site = { tour, get ready() { return ready; }, setEra, get era() { return eraIdx; }, ERAS };
