@@ -6,7 +6,7 @@ Arabic text is an unreviewed first draft (AR_REVIEWED = false in js/app.js). Do 
 
 ## Eras
 
-### Kingdoms of Israel and Judah (1200 BCE-586 BCE)
+### Israel and Judah (1200 BCE-586 BCE)
   - [Kingdom of Judah](https://en.wikipedia.org/wiki/Kingdom_of_Judah)
   - [Kingdom of Israel (Samaria)](https://en.wikipedia.org/wiki/Kingdom_of_Israel_(Samaria))
 
@@ -76,6 +76,7 @@ Arabic text is an unreviewed first draft (AR_REVIEWED = false in js/app.js). Do 
 
 ### Siloam Inscription (c. 700 BCE)
   - [Siloam inscription](https://en.wikipedia.org/wiki/Siloam_inscription)
+  - [Siloam tunnel](https://en.wikipedia.org/wiki/Siloam_tunnel)
 
 ### Ketef Hinnom scrolls (c. 600 BCE)
   - [Ketef Hinnom scrolls](https://en.wikipedia.org/wiki/Ketef_Hinnom_scrolls)
@@ -186,6 +187,7 @@ Arabic text is an unreviewed first draft (AR_REVIEWED = false in js/app.js). Do 
 
 ### 2000 The Clinton Parameters (**disputed**)
   - [The Clinton Parameters](https://en.wikipedia.org/wiki/The_Clinton_Parameters)
+  - [Taba Summit](https://en.wikipedia.org/wiki/Taba_Summit)
 
 ### 2008 Olmert's offer
   - [Times of Israel, 19.11.2015: "Abbas admits he rejected 2008 peace offer from Olmert"](https://www.timesofisrael.com/abbas-admits-he-rejected-2008-peace-offer-from-olmert/)
